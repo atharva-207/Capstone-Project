@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TripWise - Smart Travel Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h2>TripWise</h2>
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="Search a city..." autocomplete="off">
+            <button id="searchBtn">Search</button>
+        </div>
+        <button id="savedTripsBtn">Saved Trips</button>
+        <button id="compareBtn">Compare</button>
+    </header>
+
+    <div class="container">
+        <aside>
+            <h3>Menu</h3>
+            <ul>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#searchSection">Search Destinations</a></li>
+                <li><a href="#weatherSection">Weather</a></li>
+                <li><a href="#currencySection">Currency</a></li>
+                <li><a href="#budgetSection">Budget</a></li>
+                <li><a href="#itinerarySection">Itinerary</a></li>
+                <li><a href="#savedSection">Saved Trips</a></li>
+                <li><a href="#compareSection">Compare</a></li>
+            </ul>
+        </aside>
+
+        <main id="dashboard">
+        <div class="hero-section">
+            <h1>Your Journey Begins Here!</h1>
+            <p>Discover new destinations and plan unforgettable adventures.</p>
+            <section id="searchSection">
+                <h2>Where Would You Like to Go?</h2>
+                <div id="searchResults">
+                    <p>Search for a destination to get started.</p>
+                </div>
+            </section>
+        </div>
+
+            <section class="destination">
+                <h2 id="destinationName">No destination selected</h2>
+                <p id="destinationLatitude">Latitude: -</p>
+                <p id="destinationLongitude">Longitude: -</p>
+                <p id="destinationTimezone">Timezone: -</p>
+                <p id="destinationTime">Local time: -</p>
+                <button id="saveTripBtn">Save This Trip</button>
+            </section>
+
+            <section id="weatherSection">
+                <h2>Current Weather</h2>
+                <div class="weather">
+                    <div class="card">
+                        <h3>Temperature</h3>
+                        <p id="temperature">-</p>
+                    </div>
+                    <div class="card">
+                        <h3>Condition</h3>
+                        <p id="condition">-</p>
+                    </div>
+                    <div class="card">
+                        <h3>Wind Speed</h3>
+                        <p id="windSpeed">-</p>
+                    </div>
+                    <div class="card">
+                        <h3>Humidity</h3>
+                        <p id="humidity">-</p>
+                    </div>
+                    <div class="card">
+                        <h3>Rain Chance</h3>
+                        <p id="rainProb">-</p>
+                    </div>
+                    <div class="card">
+                        <h3>Sunrise / Sunset</h3>
+                        <p id="sunTimes">-</p>
+                    </div>
+                </div>
+                <h2>7-Day Weather Forecast</h2>
+                <div id="forecast" class="forecast">
+                    <p>Select a destination to see its forecast.</p>
+                </div>
+            </section>
+
+            <section id="currencySection">
+                <h2>Currency Converter</h2>
+                <div class="card">
+                    <input type="number" id="currencyAmount" value="1" min="0" step="any">
+                    <select id="fromCurrency">
+                        <option value="INR">INR</option>
+                        <option value="USD">USD</option>
+                        <option value="EUR">EUR</option>
+                        <option value="GBP">GBP</option>
+                        <option value="JPY">JPY</option>
+                    </select>
+                    <span>to</span>
+                    <select id="toCurrency">
+                        <option value="EUR">EUR</option>
+                        <option value="INR">INR</option>
+                        <option value="USD">USD</option>
+                        <option value="GBP">GBP</option>
+                        <option value="JPY">JPY</option>
+                    </select>
+                    <button id="convertBtn">Convert</button>
+                    <h3 id="conversionResult">Conversion result will appear here.</h3>
+                </div>
+            </section>
+
+            <section id="budgetSection">
+                <h2>Budget Management</h2>
+                <div class="card">
+                    <label for="totalBudget">Total Budget (INR)</label>
+                    <input type="number" id="totalBudget" min="0" value="50000">
+                    <h3 id="budgetSummary">Total: ₹50,000 | Spent: ₹0 | Remaining: ₹50,000</h3>
+                    <form id="expenseForm">
+                        <input type="text" id="expenseName" placeholder="Expense name" required>
+                        <input type="number" id="expenseAmount" placeholder="Amount in INR" min="1" required>
+                        <button type="submit">Add Expense</button>
+                    </form>
+                    <div id="expenseList"></div>
+                </div>
+            </section>
+
+            <section id="itinerarySection">
+                <h2>My Itinerary</h2>
+                <div class="card">
+                    <form id="activityForm">
+                        <input type="hidden" id="activityId">
+                        <input type="text" id="activityName" placeholder="Activity title" required>
+                        <input type="text" id="activityLocation" placeholder="Location" required>
+                        <input type="date" id="activityDate" required>
+                        <input type="time" id="activityStartTime" required title="Start time">
+                        <input type="time" id="activityEndTime" required title="End time">
+                        <input type="number" id="activityCost" placeholder="Budget" min="0">
+                        <select id="activityCategory">
+                            <option value="Sightseeing">Sightseeing</option>
+                            <option value="Food">Food</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Adventure">Adventure</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Hotel">Hotel</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <button type="submit" id="activitySubmitBtn">Add Activity</button>
+                    </form>
+                    <p id="activityMessage"></p>
+                    <div class="filters">
+                        <select id="categoryFilter">
+                            <option value="All">All Categories</option>
+                            <option value="Sightseeing">Sightseeing</option>
+                            <option value="Food">Food</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Adventure">Adventure</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Hotel">Hotel</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <select id="activitySort">
+                            <option value="date">Sort by Date and Time</option>
+                            <option value="name">Sort by Name</option>
+                        </select>
+                    </div>
+                    <div id="activityList"></div>
+                </div>
+            </section>
+
+            <section id="savedSection">
+                <h2>Saved Trips</h2>
+                <div id="savedTripsList">
+                    <p>No saved trips yet.</p>
+                </div>
+            </section>
+
+            <section id="compareSection">
+                <h2>Compare Destinations</h2>
+                <div class="card">
+                    <input type="text" id="compareCityOne" placeholder="First city">
+                    <input type="text" id="compareCityTwo" placeholder="Second city">
+                    <button id="compareDestinationsBtn">Compare</button>
+                    <div id="comparisonResults"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f7fc;
+    color: #1e1b4b;
+}
+
+header {
+    background-color: #1e1b4b;
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header h2 {
+    margin: 0;
+    color: #e5e0f7;
+}
+
+.search-box {
+    display: flex;
+    gap: 8px;
+}
+
+.search-box input {
+    border-radius: 20px;
+    padding: 10px 16px;
+    border: none;
+}
+
+.search-box button {
+    border-radius: 20px;
+    padding: 10px 20px;
+}
+
+input, select {
+    padding: 10px 12px;
+    border: 1px solid #e5e0f7;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: white;
+    color: #1e1b4b;
+    font-family: inherit;
+}
+
+button {
+    padding: 10px 16px;
+    background-color: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: inherit;
+}
+
+button:hover {
+    background-color: #6d28d9;
+}
+
+button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.container {
+    display: flex;
+    align-items: flex-start;
+}
+
+aside {
+    width: 220px;
+    min-height: 100vh;
+    background-color: #1e1b4b;
+    color: white;
+    padding: 20px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 68px;
+}
+
+aside h3 {
+    color: #c4b5fd;
+    margin-top: 0;
+}
+
+aside ul {
+    list-style: none;
+    padding: 0;
+}
+
+aside li {
+    padding: 12px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+}
+
+aside li:hover {
+    background-color: #7c3aed;
+}
+
+aside a {
+    color: white;
+    text-decoration: none;
+    display: block;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+}
+
+main h1 {
+    color: #1e1b4b;
+    margin-top: 0;
+}
+
+.hero-section {
+    position: relative;
+    overflow: hidden;
+    padding: 40px;
+    margin-bottom: 35px;
+    border-radius: 15px;
+    background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b');
+    background-size: cover;
+    background-position: center;
+    color: #1e1b4b;
+    isolation: isolate;
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(248, 247, 252, 0.78);
+    z-index: -1;
+}
+
+.hero-section h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1e1b4b;
+}
+
+.hero-section p {
+    color: #4c4680;
+    font-size: 16px;
+}
+
+.hero-section h2 {
+    color: #6d28d9;
+}
+
+.hero-section #searchResults {
+    color: #1e1b4b;
+}
+
+section {
+    margin-bottom: 35px;
+    scroll-margin-top: 85px;
+}
+
+#searchResults {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.weather, .forecast, #comparisonResults {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.result-card, .card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #e5e0f7;
+    box-shadow: 0 2px 5px rgba(30, 27, 75, 0.08);
+}
+
+.result-card h3, .card h3 {
+    color: #7c3aed;
+    margin-top: 0;
+}
+
+.result-card button {
+    margin-top: 10px;
+    width: 100%;
+}
+
+.destination {
+    background: linear-gradient(135deg, #6d28d9, #db2777);
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.destination h2 {
+    color: white;
+    margin-top: 0;
+}
+
+.destination button {
+    background-color: white;
+    color: #6d28d9;
+    margin-top: 10px;
+}
+
+.destination button:hover {
+    background-color: #f3f0ff;
+}
+
+.weather .card {
+    flex: 1;
+    min-width: 150px;
+}
+
+.forecast .card {
+    flex: 1;
+    min-width: 140px;
+}
+
+.card {
+    margin: 10px 0;
+}
+
+.card form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.card form button {
+    width: 100%;
+}
+
+#currencyAmount {
+    width: 120px;
+}
+
+#totalBudget {
+    display: block;
+    margin: 10px 0;
+}
+
+#budgetSummary {
+    color: #1e1b4b;
+    background-color: #f3f0ff;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border-left: 4px solid #7c3aed;
+}
+
+#expenseList, #activityList, #savedTripsList {
+    margin-top: 15px;
+}
+
+.expense-item, .activity-item, .saved-trip, .comparison-item {
+    background-color: #f3f0ff;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #e5e0f7;
+}
+
+.comparison-item {
+    flex: 1;
+    min-width: 220px;
+}
+
+.activity-item, .expense-item, .saved-trip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.item-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.delete-btn {
+    background-color: #dc2626;
+}
+
+.delete-btn:hover {
+    background-color: #b91c1c;
+}
+
+.edit-btn, .retry-btn {
+    background-color: #64748b;
+}
+
+.edit-btn:hover, .retry-btn:hover {
+    background-color: #475569;
+}
+
+.retry-btn {
+    margin-left: 10px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+#activityMessage {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: stretch;
+        position: static;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+
+    .container {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    aside {
+        width: 100%;
+        min-height: auto;
+        position: static;
+    }
+
+    aside ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    aside li {
+        margin-bottom: 0;
+    }
+
+    main {
+        padding: 15px;
+        width: 100%;
+    }
+
+    .hero-section {
+        padding: 25px;
+    }
+
+    .hero-section h1 {
+        font-size: 27px;
+    }
+
+    .forecast {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 10px;
+    }
+
+    .forecast .card {
+        min-width: 160px;
+        flex: 0 0 auto;
+    }
+
+    .card form {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-item, .expense-item, .saved-trip {
+        align-items: flex-start;
+    }
+    
+}
